@@ -5,6 +5,14 @@ MIN_LEN = 9
 MAX_LEN = MIN_LEN + 4
 
 def parking_fee(hours):
+    '''
+        ۱۵۸-برای محاسبه هزینه پارکینگ که دوساعت اول رایگان است و از ساعت سوم به بعد ۸ یورو هزینه میدهد 
+        که نهایت از ۴۰ یورو بیشتر نمیدهد
+        ورودی : ۳
+        خروجی : ۸
+    
+    
+    '''
     if hours <= FREE_HOURS:
         return 0
     fee = RATE * (hours - FREE_HOURS)
