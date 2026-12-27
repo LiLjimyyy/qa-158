@@ -1,0 +1,143 @@
+
+S6-18@SITE6-18 UCRT64 ~
+$ cd qa-158/
+
+S6-18@SITE6-18 UCRT64 ~/qa-158 (main)
+$ echo "Examine:Pouya jamshidi" >> README.md 
+
+S6-18@SITE6-18 UCRT64 ~/qa-158 (main)
+$ echo "Student ID: 404644158" >> README.md
+
+S6-18@SITE6-18 UCRT64 ~/qa-158 (main)
+$ echo "Last digit: 8" >> README.md
+
+S6-18@SITE6-18 UCRT64 ~/qa-158 (main)
+$ git add .
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+
+S6-18@SITE6-18 UCRT64 ~/qa-158 (main)
+$ git commit -m "158- add README file"
+[main (root-commit) d857789] 158- add README file
+ 1 file changed, 3 insertions(+)
+ create mode 100644 README.md
+
+S6-18@SITE6-18 UCRT64 ~/qa-158 (main)
+$ git switch -c feature/158-tests
+Switched to a new branch 'feature/158-tests'
+
+
+S6-18@SITE6-18 UCRT64 ~/qa-158 (feature/158-tests)
+$ git commit -am "158- add parking file"                                                                                   
+On branch feature/158-tests
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        parking.py
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+S6-18@SITE6-18 UCRT64 ~/qa-158 (feature/158-tests)
+$ git add parking.py
+
+S6-18@SITE6-18 UCRT64 ~/qa-158 (feature/158-tests)
+$ git commit -m "158- add parking file"
+[feature/158-tests 0fbcb5f] 158- add parking file
+ 1 file changed, 22 insertions(+)
+ create mode 100644 parking.py
+
+S6-18@SITE6-18 UCRT64 ~/qa-158 (feature/158-tests)
+$ python -m pytest
+================================================== test session starts ===================================================
+platform win32 -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\S6-18\qa-158
+collected 2 items
+
+test_parking.py .F                                                                                                  [100%]
+
+======================================================== FAILURES ======================================================== 
+_________________________________________________ test_is_valid_code_158 _________________________________________________ 
+
+    def test_is_valid_code_158():
+>       assert is_valid_code({"abcdegfh"}) is True #boundary
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False is True
+E        +  where False = is_valid_code({'abcdegfh'})
+
+test_parking.py:13: AssertionError
+================================================ short test summary info ================================================= 
+FAILED test_parking.py::test_is_valid_code_158 - AssertionError: assert False is True
+============================================== 1 failed, 1 passed in 0.18s =============================================== 
+S6-18@SITE6-18 UCRT64 ~/qa-158 (feature/158-tests)
+$ python -m pytest
+================================================== test session starts ===================================================
+platform win32 -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\S6-18\qa-158
+collected 2 items
+
+test_parking.py .F                                                                                                  [100%]
+
+======================================================== FAILURES ======================================================== 
+_________________________________________________ test_is_valid_code_158 _________________________________________________ 
+
+    def test_is_valid_code_158():
+        assert is_valid_code({"abcdegfh"}) is False #boundary
+        assert is_valid_code({"abcdegfhj"}) is False #boundary
+>       assert is_valid_code({"abcdegfhzvar"}) is True #normal
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False is True
+E        +  where False = is_valid_code({'abcdegfhzvar'})
+
+test_parking.py:15: AssertionError
+================================================ short test summary info ================================================= 
+FAILED test_parking.py::test_is_valid_code_158 - AssertionError: assert False is True
+============================================== 1 failed, 1 passed in 0.20s =============================================== 
+
+S6-18@SITE6-18 UCRT64 ~/qa-158 (feature/158-tests)
+$ python -m pytest
+================================================== test session starts ===================================================
+platform win32 -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\S6-18\qa-158
+collected 2 items                                                                                                          
+
+test_parking.py ..                                                                                                  [100%]
+
+=================================================== 2 passed in 0.07s ==================================================== 
+
+S6-18@SITE6-18 UCRT64 ~/qa-158 (feature/158-tests)
+$ git commit -am "158- final"
+[feature/158-tests 26e5343] 158- final
+ 1 file changed, 8 insertions(+)
+
+S6-18@SITE6-18 UCRT64 ~/qa-158 (feature/158-tests)
+$ git commit -am "158- README"
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+[feature/158-tests 5d94a6c] 158README
+ 1 file changed, 6 insertions(+)
+
+S6-18@SITE6-18 UCRT64 ~/qa-158 (feature/158-tests)
+$ git push -u origin -all
+error: did you mean `--all` (with two dashes)?
+
+S6-18@SITE6-18 UCRT64 ~/qa-158 (feature/158-tests)
+$ git push -u origin --all
+Enumerating objects: 12, done.
+Counting objects: 100% (12/12), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (11/11), done.
+Writing objects: 100% (12/12), 1.58 KiB | 115.00 KiB/s, done.
+Total 12 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (2/2), done.
+To https://github.com/LiLjimyyy/qa-158.git
+ * [new branch]      feature/158-tests -> feature/158-tests
+ * [new branch]      main -> main
+branch 'feature/158-tests' set up to track 'origin/feature/158-tests'.
+branch 'main' set up to track 'origin/main'.
+
+S6-18@SITE6-18 UCRT64 ~/qa-158 (feature/158-tests)
+$ git switch main 
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+
+S6-18@SITE6-18 UCRT64 ~/qa-158 (main)
+$
+
+
